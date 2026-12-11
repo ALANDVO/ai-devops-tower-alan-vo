@@ -54,4 +54,13 @@ def ensure_data_dir():
     # Also set it in settings so the app uses it
     from app.core.config import settings
     settings.DATA_DIR = data_dir
+    # Initialize pipeline engine with the correct data directory
+    from app.services.pipelines import get_pipeline_engine
+    get_pipeline_engine().init(data_dir)
+    # Initialize releases engine with the correct data directory
+    from app.services.releases import get_release_engine
+    get_release_engine().init(data_dir)
+    # Initialize incidents engine with the correct data directory
+    from app.services.incidents import get_incident_engine
+    get_incident_engine().init(data_dir)
     yield

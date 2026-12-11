@@ -470,7 +470,7 @@ async def generate_release_notes_stream(release_id: str, user=Depends(get_curren
 
 
 @router.post("/releases/{release_id}/promote", status_code=202)
-async def promote_release(release_id: str, req: ReleasePromoteRequest, user=Depends(get_current_user)):
+async def promote_release(release_id: str, req: ReleasePromoteRequest, user=Depends(require_permission("releases:write"))):
     engine = get_release_engine()
     result = engine.promote(release_id, req.environment, user["email"])
     return {"release_id": release_id, "status": result["status"], "environment": req.environment}

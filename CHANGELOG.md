@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.9.0 — work-in-progress checkpoint
+
+Partial code published for continued development. Known issues: STATUS.md.
+
 ## 1.8.0 — work-in-progress checkpoint
 
 Partial code published for continued development. Known issues: STATUS.md.
@@ -114,3 +118,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ---
 
 Alan Vo · [alanvo.net](https://alanvo.net) · [X: @alanvoasi](https://x.com/alanvoasi)
+
+## 1.8.1 — bug fixes and test infrastructure
+
+- Fixed pipeline engine `register()` to include `status` field (default "pending") 
+- Added status filtering to `list_pipelines()` endpoint (`?status=active`)
+- Added `require_permission("releases:write")` to `/api/releases/{release_id}/promote` route for RBAC
+- Updated `ensure_data_dir` fixture to initialize pipeline, releases, and incident engines with correct data directory
