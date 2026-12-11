@@ -57,7 +57,7 @@ class PipelineEngine:
         if self._data_dir:
             (self._data_dir / "pipelines.json").write_text(json.dumps(self._pipelines, indent=2))
 
-    def register(self, pipeline_id: str, service: str, stages: Optional[List[str]] = None) -> dict:
+    def register(self, pipeline_id: str, service: str, stages: Optional[List[str]] = None, status: str = "pending") -> dict:
         pipeline = {
             "pipeline_id": pipeline_id,
             "service": service,
@@ -65,6 +65,7 @@ class PipelineEngine:
             "created_at": time.time(),
             "last_run": None,
             "build_count": 0,
+            "status": status,
         }
         self._pipelines[pipeline_id] = pipeline
         self._save()
@@ -74,6 +75,8 @@ class PipelineEngine:
         pipelines = list(self._pipelines.values())
         if service:
             pipelines = [p for p in pipelines if p["service"] == service]
+        if status:
+            pipelines = [p for p in pipelines if p.get("status") == status]
         return pipelines
 
     def get_pipeline(self, pipeline_id: str) -> Optional[dict]:
