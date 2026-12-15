@@ -26,6 +26,8 @@ class LLMStreamChunk:
     """A single chunk from a streaming LLM response."""
     content: str
     is_final: bool = False
+    provider: str = ""
+    model: str = ""
     usage: Optional[Dict[str, int]] = None
     error: Optional[str] = None
 
@@ -103,7 +105,7 @@ class OpenAICompatibleAdapter(LLMAdapter):
                 content="",
                 provider="openai-compatible",
                 model=self.model,
-                error=f"HTTP {e.response.status_code}: {e.response.text[:500]}",
+                error=f"HTTP {e.response.status_code}: {"LLM provider error"}",
             )
         except Exception as e:
             return LLMResponse(
@@ -159,7 +161,7 @@ class OpenAICompatibleAdapter(LLMAdapter):
                             except json.JSONDecodeError:
                                 continue
         except httpx.HTTPStatusError as e:
-            yield LLMStreamChunk(content="", is_final=True, error=f"HTTP {e.response.status_code}: {e.response.text[:500]}")
+            yield LLMStreamChunk(content="", is_final=True, error=f"HTTP {e.response.status_code}: {"LLM provider error"}")
         except Exception as e:
             yield LLMStreamChunk(content="", is_final=True, error=str(e))
 
@@ -210,7 +212,7 @@ class AnthropicAdapter(LLMAdapter):
                 content="",
                 provider="anthropic",
                 model=self.model,
-                error=f"HTTP {e.response.status_code}: {e.response.text[:500]}",
+                error=f"HTTP {e.response.status_code}: {"LLM provider error"}",
             )
         except Exception as e:
             return LLMResponse(
@@ -275,7 +277,7 @@ class AnthropicAdapter(LLMAdapter):
                         except json.JSONDecodeError:
                             continue
         except httpx.HTTPStatusError as e:
-            yield LLMStreamChunk(content="", is_final=True, error=f"HTTP {e.response.status_code}: {e.response.text[:500]}")
+            yield LLMStreamChunk(content="", is_final=True, error=f"HTTP {e.response.status_code}: {"LLM provider error"}")
         except Exception as e:
             yield LLMStreamChunk(content="", is_final=True, error=str(e))
 
@@ -347,7 +349,7 @@ class GeminiAdapter(LLMAdapter):
                 content="",
                 provider="gemini",
                 model=self.model,
-                error=f"HTTP {e.response.status_code}: {e.response.text[:500]}",
+                error=f"HTTP {e.response.status_code}: {"LLM provider error"}",
             )
         except Exception as e:
             return LLMResponse(
@@ -416,7 +418,7 @@ class GeminiAdapter(LLMAdapter):
                         except json.JSONDecodeError:
                             continue
         except httpx.HTTPStatusError as e:
-            yield LLMStreamChunk(content="", is_final=True, error=f"HTTP {e.response.status_code}: {e.response.text[:500]}")
+            yield LLMStreamChunk(content="", is_final=True, error=f"HTTP {e.response.status_code}: {"LLM provider error"}")
         except Exception as e:
             yield LLMStreamChunk(content="", is_final=True, error=str(e))
 
@@ -472,7 +474,7 @@ class OllamaAdapter(LLMAdapter):
                 content="",
                 provider="ollama",
                 model=self.model,
-                error=f"HTTP {e.response.status_code}: {e.response.text[:500]}",
+                error=f"HTTP {e.response.status_code}: {"LLM provider error"}",
             )
         except Exception as e:
             return LLMResponse(
@@ -536,7 +538,7 @@ class OllamaAdapter(LLMAdapter):
                         except json.JSONDecodeError:
                             continue
         except httpx.HTTPStatusError as e:
-            yield LLMStreamChunk(content="", is_final=True, error=f"HTTP {e.response.status_code}: {e.response.text[:500]}")
+            yield LLMStreamChunk(content="", is_final=True, error=f"HTTP {e.response.status_code}: {"LLM provider error"}")
         except Exception as e:
             yield LLMStreamChunk(content="", is_final=True, error=str(e))
 
