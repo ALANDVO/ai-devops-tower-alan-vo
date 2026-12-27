@@ -43,7 +43,7 @@ async def test_openai_adapter_success():
 
     assert isinstance(result, LLMResponse)
     assert result.content == "Test response"
-    assert result.provider == "openai-compatible"
+    assert result.provider == "openai"
     assert result.model == "gpt-4"
     assert result.usage == {"prompt_tokens": 10, "completion_tokens": 20, "total_tokens": 30}
     assert result.error is None
@@ -60,7 +60,7 @@ async def test_openai_adapter_http_error():
         result = await adapter.complete("Test prompt")
 
     assert result.content == ""
-    assert result.provider == "openai-compatible"
+    assert result.provider == "openai"
     assert result.error is not None
     assert "401" in result.error
 

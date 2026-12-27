@@ -96,21 +96,21 @@ class OpenAICompatibleAdapter(LLMAdapter):
 
                 return LLMResponse(
                     content=data["choices"][0]["message"]["content"],
-                    provider="openai-compatible",
+                    provider="openai",
                     model=self.model,
                     usage=data.get("usage"),
                 )
         except httpx.HTTPStatusError as e:
             return LLMResponse(
                 content="",
-                provider="openai-compatible",
+                provider="openai",
                 model=self.model,
                 error=f"HTTP {e.response.status_code}: {"LLM provider error"}",
             )
         except Exception as e:
             return LLMResponse(
                 content="",
-                provider="openai-compatible",
+                provider="openai",
                 model=self.model,
                 error=str(e),
             )
