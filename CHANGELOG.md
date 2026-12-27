@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.11.0 — work-in-progress checkpoint
+
+Partial code published for continued development. Known issues: STATUS.md.
+
 ## 1.10.0 — work-in-progress checkpoint
 
 Partial code published for continued development. Known issues: STATUS.md.
@@ -129,3 +133,13 @@ Alan Vo · [alanvo.net](https://alanvo.net) · [X: @alanvoasi](https://x.com/ala
 - Added status filtering to `list_pipelines()` endpoint (`?status=active`)
 - Added `require_permission("releases:write")` to `/api/releases/{release_id}/promote` route for RBAC
 - Updated `ensure_data_dir` fixture to initialize pipeline, releases, and incident engines with correct data directory
+
+## [1.8.2] - 2026-12-27
+
+### Changed
+- Fixed LLM provider name normalization: `OpenAICompatibleAdapter.provider` changed from `"openai-compatible"` to `"openai"` for consistency with other providers (`anthropic`, `gemini`, `ollama`) and the `get_llm_adapter()` factory function. This resolves a mismatch where downstream code checking `response.provider == "openai"` would fail.
+
+### Tests
+- Updated `backend/tests/test_llm_adapter.py` to expect `"openai"` instead of `"openai-compatible"` in provider field assertions.
+- All 106 backend tests pass.
+
