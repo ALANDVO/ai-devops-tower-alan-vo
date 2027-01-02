@@ -253,6 +253,27 @@ async def test_redact_key():
     assert adapter._redact_key("") == "<empty>"
 
 
+@pytest.mark.asyncio
+async def test_complete_llm_http_error():
+    """Test complete_llm convenience function handles HTTP errors gracefully."""
+    from unittest.mock import MagicMock, patch
+    import httpx
+
+    from app.services.llm import complete_llm
+
+    with patch("app.services.llm.get_llm_adapter") as mock_get_adapter:
+        mock_adapter = MagicMock()
+        mock_adapter.complete = AsyncMock()
+        mock_adapter.complete.side_effect = httpx.HTTPStatusError(
+            "401 Error", request=MagicMock(), response=MagicMock()
+        )
+        mock_get_adapter.return_value = mock_adapter
+
+        with pytest.raises(httpx.HTTPStatusError):
+            await complete_llm("Test prompt")
+
+        mock_adapter.complete.assert_called_once_with("Test prompt", None)
+
 # Streaming tests
 
 class MockStreamResponse:
